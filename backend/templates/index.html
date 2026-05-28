@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>AI Health Prediction</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <style>
+
+        body {
+
+            background: linear-gradient(
+                135deg,
+                #4facfe,
+                #00f2fe
+            );
+
+            min-height: 100vh;
+
+            font-family: Arial, sans-serif;
+        }
+
+        .glass-card {
+
+            background: rgba(255,255,255,0.15);
+
+            backdrop-filter: blur(10px);
+
+            border-radius: 20px;
+
+            padding: 25px;
+
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+
+            color: white;
+        }
+
+        .stats-card {
+
+            border-radius: 18px;
+
+            padding: 20px;
+
+            color: white;
+
+            font-weight: bold;
+
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        .bg1 {
+            background: linear-gradient(45deg,#ff512f,#dd2476);
+        }
+
+        .bg2 {
+            background: linear-gradient(45deg,#11998e,#38ef7d);
+        }
+
+        .bg3 {
+            background: linear-gradient(45deg,#fc4a1a,#f7b733);
+        }
+
+        .bg4 {
+            background: linear-gradient(45deg,#396afc,#2948ff);
+        }
+
+        .table-card {
+
+            background: white;
+
+            border-radius: 20px;
+
+            padding: 20px;
+
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        .form-control {
+
+            border-radius: 12px;
+        }
+
+        .btn-custom {
+
+            background: linear-gradient(
+                45deg,
+                #ff512f,
+                #dd2476
+            );
+
+            color: white;
+
+            border: none;
+
+            border-radius: 12px;
+
+            font-weight: bold;
+        }
+
+        .badge-normal {
+
+            background: green;
+        }
+
+        .badge-moderate {
+
+            background: orange;
+        }
+
+        .badge-high {
+
+            background: red;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container py-5">
+
+    <div class="glass-card mb-5">
+
+        <h1 class="text-center mb-5">
+            AI Health Prediction System
+        </h1>
+
+        <!-- SEARCH BAR -->
+
+        <form method="GET" action="/"
+              class="mb-4">
+
+            <div class="input-group">
+
+                <input type="text"
+                       name="search"
+                       class="form-control"
+                       placeholder="Search patient by name or email">
+
+                <button class="btn btn-dark">
+
+                    Search
+
+                </button>
+
+            </div>
+
+        </form>
+
+        <!-- DASHBOARD CARDS -->
+
+        <div class="row mb-5">
+
+            <div class="col-md-3 mb-3">
+
+                <div class="stats-card bg1">
+
+                    <h5>Total Patients</h5>
+
+                    <h2>{{ total_patients }}</h2>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-3 mb-3">
+
+                <div class="stats-card bg2">
+
+                    <h5>Normal Patients</h5>
+
+                    <h2>{{ normal_patients }}</h2>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-3 mb-3">
+
+                <div class="stats-card bg3">
+
+                    <h5>High Risk</h5>
+
+                    <h2>{{ high_risk }}</h2>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-3 mb-3">
+
+                <div class="stats-card bg4">
+
+                    <h5>Average Glucose</h5>
+
+                    <h2>{{ avg_glucose }}</h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- FORM -->
+
+        <form method="POST" action="/add">
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+
+                    <label>Full Name</label>
+
+                    <input type="text"
+                           name="name"
+                           class="form-control"
+                           required>
+
+                </div>
+
+                <div class="col-md-6 mb-3">
+
+                    <label>Date of Birth</label>
+
+                    <input type="date"
+                           name="dob"
+                           class="form-control"
+                           required>
+
+                </div>
+
+            </div>
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+
+                    <label>Email Address</label>
+
+                    <input type="email"
+                           name="email"
+                           class="form-control"
+                           required>
+
+                </div>
+
+                <div class="col-md-6 mb-3">
+
+                    <label>Glucose (mg/dL)</label>
+
+                    <input type="number"
+                           name="glucose"
+                           class="form-control"
+                           required>
+
+                </div>
+
+            </div>
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+
+                    <label>Haemoglobin (g/dL)</label>
+
+                    <input type="number"
+                           step="0.1"
+                           name="haemoglobin"
+                           class="form-control"
+                           required>
+
+                </div>
+
+                <div class="col-md-6 mb-3">
+
+                    <label>Cholesterol (mg/dL)</label>
+
+                    <input type="number"
+                           name="cholesterol"
+                           class="form-control"
+                           required>
+
+                </div>
+
+            </div>
+
+            <button class="btn btn-custom w-100 py-2">
+
+                Predict Health Condition
+
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- TABLE -->
+
+    <div class="table-card">
+
+        <h3 class="mb-4">
+            Patient Records
+        </h3>
+
+        <table class="table table-hover">
+
+            <thead class="table-dark">
+
+                <tr>
+
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Normal Glucose</th>
+                    <th>Patient Glucose</th>
+                    <th>Status</th>
+                    <th>Remarks</th>
+                    <th>Actions</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for patient in patients %}
+
+                <tr>
+
+                    <td>{{ patient.name }}</td>
+
+                    <td>{{ patient.email }}</td>
+
+                    <td>70 - 140 mg/dL</td>
+
+                    <td>{{ patient.glucose }} mg/dL</td>
+
+                    <td>
+
+                        {% if patient.glucose|float > 180 %}
+
+                            <span class="badge badge-high">
+                                High Risk
+                            </span>
+
+                        {% elif patient.glucose|float > 140 %}
+
+                            <span class="badge badge-moderate">
+                                Moderate
+                            </span>
+
+                        {% else %}
+
+                            <span class="badge badge-normal">
+                                Normal
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                    <td>{{ patient.remarks }}</td>
+
+                    <td>
+
+                        <a href="/edit/{{ patient._id }}"
+                           class="btn btn-warning btn-sm">
+
+                            Edit
+
+                        </a>
+
+                        <a href="/delete/{{ patient._id }}"
+                           class="btn btn-danger btn-sm">
+
+                            Delete
+
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+<!-- COPYRIGHT FOOTER -->
+
+<footer class="text-center mt-5 mb-3">
+
+    <p style="color:white;
+              font-weight:bold;
+              text-shadow:1px 1px 4px rgba(0,0,0,0.3);">
+
+        © 2026 AI Health Prediction System |
+        Developed by Hamshitha A
+
+
+    </p>
+
+</footer>
+</body>
+</html>
